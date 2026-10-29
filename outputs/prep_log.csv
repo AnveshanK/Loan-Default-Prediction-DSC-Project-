@@ -1,0 +1,19 @@
+step,rows_before,rows_after,cols_before,cols_after,reason
+raw file,2260701,2260701,151,151,"Kaggle wordsforthewise/lending-club v3, accepted loans"
+drop summary lines,2260701,2260668,151,151,33 rows are 'Total amount funded in policy code N' footers left from concatenating quarterly files; every other field is empty
+drop loans issued before 2012,2260668,2218133,151,151,"42,535 loans from 2007-2011: issued under earlier credit policies (incl. 2,749 'does not meet the credit policy' loans) and the 2008-09 crisis; too few to stratify by sub-grade"
+keep loans matured by Dec 2018,2218133,633924,151,151,"1,584,209 loans had not reached their end date: finished ones among them are a biased mix of early defaults and early repayers (2018 cohort shows 15.7% vs 23% in 2016-17)"
+drop duplicates,633924,633924,151,151,0 repeated ids in the whole file and 0 cohort rows identical apart from id; a repeated loan would be counted twice in every test
+keep Fully Paid / Charged Off,633924,633767,151,151,157 matured loans still Current/Late/Grace (restructured): outcome unknown
+drop joint applications,633767,633528,151,151,"239 joint loans: income and DTI are defined for two people, not comparable"
+drop post-issue (leakage) columns,633528,633528,151,113,known only after the loan was issued; using them predicts the outcome from itself
+"drop ids, free text, redundant",633528,633528,113,104,"funded_amnt = loan_amnt for 100.0% of loans; FICO high-low gap is 4 points for 100.0%; emp_title/title/desc are free text; zip_code (3 digits, ~900 levels) is covered by addr_state"
+drop constant columns,633528,633528,104,101,"single value in the cohort: policy_code, application_type, disbursement_method"
+months-since-event -> ever-had flags,633528,633528,101,101,"missing means the event (delinquency, public record...) never happened; a 0/1 flag keeps that information without inventing a number of months"
+drop columns >50% missing,633528,633528,101,71,"30 columns (joint/second-applicant fields, and bureau fields introduced in late 2015) are empty for most of the cohort"
+type conversions,633528,633528,75,75,term ' 36 months'->36; emp_length text->0-10 (+missing flag); earliest_cr_line date->credit history in months; home_ownership NONE/ANY merged into OTHER (<100 loans)
+drop impossible income / DTI,633528,633528,75,75,"0 loans with income <= 0 and 0 with DTI missing or > 100% (debts above income): incompatible with an approved loan, so recording errors"
+"split 70/30, seed 558",633528,633528,76,76,stratified by issue year x term x default; tests run only on the confirmation set
+winsorize heavy tails at 99.9%,633528,633528,90,77,"self-reported income reaches $9,000,000; capping keeps the rows but stops a few values dominating means (581 incomes capped at $550,000)"
+median-impute remaining gaps,633528,633528,111,111,"36 numeric columns had gaps (largest: mths_since_recent_inq, 74,503 loans); medians from the exploration set only; a _missing flag added where >=1% was filled"
+"encode: ordinal->integers, nominal->one-hot",633528,633528,111,176,"grade, sub_grade kept as integer ranks; purpose (14), home_ownership (4), addr_state (51), verification_status (3) one-hot encoded"

@@ -1,0 +1,372 @@
+{
+  "raw_rows": 2260701,
+  "raw_cols": 151,
+  "raw_missing_cells_pct": 31.78,
+  "raw_loan_status": {
+    "Charged Off": 268559,
+    "Current": 878317,
+    "Default": 40,
+    "Does not meet the credit policy. Status:Charged Off": 761,
+    "Does not meet the credit policy. Status:Fully Paid": 1988,
+    "Fully Paid": 1076751,
+    "In Grace Period": 8436,
+    "Late (16-30 days)": 4349,
+    "Late (31-120 days)": 21467,
+    "nan": 33
+  },
+  "junk_rows": 33,
+  "pre2012_rows": 42535,
+  "duplicate_ids": 0,
+  "duplicate_content": 0,
+  "not_matured": 1584209,
+  "not_matured_finished": 671757,
+  "joint_dropped": 239,
+  "bad_income": 0,
+  "bad_dti": 0,
+  "clean_rows": 633528,
+  "clean_cols": 111,
+  "clean_missing_cells": 0,
+  "encoded_rows": 633528,
+  "encoded_features": 173,
+  "encoding_arithmetic": {
+    "clean_columns": 111,
+    "not_features": [
+      "id",
+      "default",
+      "split",
+      "issue_d",
+      "grade",
+      "sub_grade"
+    ],
+    "predictor_columns": 105,
+    "nominal_columns": 4,
+    "dummy_columns": 72,
+    "levels": {
+      "purpose": 14,
+      "home_ownership": 4,
+      "addr_state": 51,
+      "verification_status": 3
+    },
+    "features": 173
+  },
+  "size_check": 109600344,
+  "default_rate": 0.1485,
+  "split_counts": {
+    "exploration": 443471,
+    "confirmation": 190057
+  },
+  "default_rate_by_split": {
+    "confirmation": 0.1485,
+    "exploration": 0.1485
+  },
+  "winsorized": {
+    "annual_inc": {
+      "cap": 550000.0,
+      "n_capped": 581
+    },
+    "revol_bal": {
+      "cap": 257238.6200000099,
+      "n_capped": 646
+    },
+    "revol_util": {
+      "cap": 102.8,
+      "n_capped": 611
+    },
+    "tot_cur_bal": {
+      "cap": 1198891.6220000298,
+      "n_capped": 619
+    },
+    "total_rev_hi_lim": {
+      "cap": 330142.80000000726,
+      "n_capped": 611
+    },
+    "avg_cur_bal": {
+      "cap": 139001.90400000016,
+      "n_capped": 622
+    },
+    "tot_hi_cred_lim": {
+      "cap": 1349158.6700000055,
+      "n_capped": 625
+    },
+    "total_bal_ex_mort": {
+      "cap": 411369.36599999736,
+      "n_capped": 627
+    },
+    "total_bc_limit": {
+      "cap": 163654.79999999516,
+      "n_capped": 629
+    },
+    "total_il_high_credit_limit": {
+      "cap": 348383.13000000163,
+      "n_capped": 596
+    },
+    "bc_open_to_buy": {
+      "cap": 126271.5950000002,
+      "n_capped": 601
+    },
+    "tot_coll_amt": {
+      "cap": 23648.14200000011,
+      "n_capped": 597
+    },
+    "delinq_amnt": {
+      "cap": 643.6500000001397,
+      "n_capped": 647
+    }
+  },
+  "imputed": {
+    "emp_length": {
+      "n": 36452,
+      "median": 6.0
+    },
+    "revol_util": {
+      "n": 328,
+      "median": 55.2
+    },
+    "tot_coll_amt": {
+      "n": 27741,
+      "median": 0.0
+    },
+    "tot_cur_bal": {
+      "n": 27741,
+      "median": 67868.0
+    },
+    "total_rev_hi_lim": {
+      "n": 27741,
+      "median": 22300.0
+    },
+    "acc_open_past_24mths": {
+      "n": 7495,
+      "median": 4.0
+    },
+    "avg_cur_bal": {
+      "n": 27752,
+      "median": 6548.0
+    },
+    "bc_open_to_buy": {
+      "n": 13613,
+      "median": 3862.0
+    },
+    "bc_util": {
+      "n": 14024,
+      "median": 67.2
+    },
+    "mo_sin_old_il_acct": {
+      "n": 49758,
+      "median": 128.0
+    },
+    "mo_sin_old_rev_tl_op": {
+      "n": 27742,
+      "median": 165.0
+    },
+    "mo_sin_rcnt_rev_tl_op": {
+      "n": 27742,
+      "median": 8.0
+    },
+    "mo_sin_rcnt_tl": {
+      "n": 27741,
+      "median": 6.0
+    },
+    "mort_acc": {
+      "n": 7495,
+      "median": 1.0
+    },
+    "mths_since_recent_bc": {
+      "n": 13160,
+      "median": 14.0
+    },
+    "mths_since_recent_inq": {
+      "n": 74503,
+      "median": 5.0
+    },
+    "num_accts_ever_120_pd": {
+      "n": 27741,
+      "median": 0.0
+    },
+    "num_actv_bc_tl": {
+      "n": 27741,
+      "median": 3.0
+    },
+    "num_actv_rev_tl": {
+      "n": 27741,
+      "median": 5.0
+    },
+    "num_bc_sats": {
+      "n": 16055,
+      "median": 4.0
+    },
+    "num_bc_tl": {
+      "n": 27741,
+      "median": 7.0
+    },
+    "num_il_tl": {
+      "n": 27741,
+      "median": 6.0
+    },
+    "num_op_rev_tl": {
+      "n": 27741,
+      "median": 7.0
+    },
+    "num_rev_accts": {
+      "n": 27742,
+      "median": 13.0
+    },
+    "num_rev_tl_bal_gt_0": {
+      "n": 27741,
+      "median": 5.0
+    },
+    "num_sats": {
+      "n": 16055,
+      "median": 10.0
+    },
+    "num_tl_120dpd_2m": {
+      "n": 48681,
+      "median": 0.0
+    },
+    "num_tl_30dpd": {
+      "n": 27741,
+      "median": 0.0
+    },
+    "num_tl_90g_dpd_24m": {
+      "n": 27741,
+      "median": 0.0
+    },
+    "num_tl_op_past_12m": {
+      "n": 27741,
+      "median": 2.0
+    },
+    "pct_tl_nvr_dlq": {
+      "n": 27894,
+      "median": 98.0
+    },
+    "percent_bc_gt_75": {
+      "n": 13968,
+      "median": 50.0
+    },
+    "tot_hi_cred_lim": {
+      "n": 27741,
+      "median": 96885.5
+    },
+    "total_bal_ex_mort": {
+      "n": 7495,
+      "median": 34291.0
+    },
+    "total_bc_limit": {
+      "n": 7495,
+      "median": 13900.0
+    },
+    "total_il_high_credit_limit": {
+      "n": 27741,
+      "median": 28396.0
+    }
+  },
+  "seed": 558,
+  "outlier_detection": {
+    "annual_inc": {
+      "q1": 44469.5,
+      "median": 62000.0,
+      "q3": 88400.0,
+      "iqr": 43930.5,
+      "upper_fence": 154295.75,
+      "lower_fence": -21426.25,
+      "n_beyond_fences": 20418,
+      "pct_beyond_fences": 4.604134204942375,
+      "pct_beyond_3sd": 0.7759244685672795,
+      "max": 9000000.0,
+      "mean": 73368.90117392119,
+      "sd": 67106.51170832197
+    },
+    "dti": {
+      "q1": 11.64,
+      "median": 17.32,
+      "q3": 23.62,
+      "iqr": 11.98,
+      "upper_fence": 41.59,
+      "lower_fence": -6.329999999999998,
+      "n_beyond_fences": 0,
+      "pct_beyond_fences": 0.0,
+      "pct_beyond_3sd": 0.0,
+      "max": 39.99,
+      "mean": 17.822020786026595,
+      "sd": 8.194350321631049
+    },
+    "revol_bal": {
+      "q1": 6088.0,
+      "median": 11083.0,
+      "q3": 19443.0,
+      "iqr": 13355.0,
+      "upper_fence": 39475.5,
+      "lower_fence": -13944.5,
+      "n_beyond_fences": 25285,
+      "pct_beyond_fences": 5.701612957780779,
+      "pct_beyond_3sd": 1.2077452640646176,
+      "max": 2568995.0,
+      "mean": 15943.918066795799,
+      "sd": 21463.19923759361
+    },
+    "revol_util": {
+      "q1": 37.1,
+      "median": 55.2,
+      "q3": 72.7,
+      "iqr": 35.6,
+      "upper_fence": 126.10000000000001,
+      "lower_fence": -16.300000000000004,
+      "n_beyond_fences": 26,
+      "pct_beyond_fences": 0.005866015689335809,
+      "pct_beyond_3sd": 0.006542863653489941,
+      "max": 184.6,
+      "mean": 54.511961482838515,
+      "sd": 23.583817065816937
+    },
+    "loan_amnt": {
+      "q1": 7000.0,
+      "median": 11000.0,
+      "q3": 18000.0,
+      "iqr": 11000.0,
+      "upper_fence": 34500.0,
+      "lower_fence": -9500.0,
+      "n_beyond_fences": 13587,
+      "pct_beyond_fences": 3.0637854560952125,
+      "pct_beyond_3sd": 0.0,
+      "max": 35000.0,
+      "mean": 13209.31543438015,
+      "sd": 8057.443129939516
+    }
+  },
+  "columns_dropped_mostly_missing": [
+    "annual_inc_joint",
+    "dti_joint",
+    "verification_status_joint",
+    "open_acc_6m",
+    "open_act_il",
+    "open_il_12m",
+    "open_il_24m",
+    "mths_since_rcnt_il",
+    "total_bal_il",
+    "il_util",
+    "open_rv_12m",
+    "open_rv_24m",
+    "max_bal_bc",
+    "all_util",
+    "inq_fi",
+    "total_cu_tl",
+    "inq_last_12m",
+    "revol_bal_joint",
+    "sec_app_fico_range_low",
+    "sec_app_fico_range_high",
+    "sec_app_earliest_cr_line",
+    "sec_app_inq_last_6mths",
+    "sec_app_mort_acc",
+    "sec_app_open_acc",
+    "sec_app_revol_util",
+    "sec_app_open_act_il",
+    "sec_app_num_rev_accts",
+    "sec_app_chargeoff_within_12_mths",
+    "sec_app_collections_12_mths_ex_med",
+    "sec_app_mths_since_last_major_derog"
+  ],
+  "columns_dropped_constant": [
+    "policy_code",
+    "application_type",
+    "disbursement_method"
+  ]
+}

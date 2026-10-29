@@ -1,0 +1,767 @@
+%=======================================================================
+
+% Revant Was here <3
+
+%  CSE558 Data Science - Midterm Project Report Template
+%  Monsoon 2026, IIIT-Delhi
+%
+%  How to use this template
+%   1. Set your project title in the EDIT THIS block below.
+%   2. Replace everything in LIGHT BLUE with your own text and numbers.
+%      The numbers in the example are made up for illustration.
+%   3. Grey italic lines are instructions. Delete them as you write, or
+%      hide them all at once with \showhintsfalse.
+%   4. Upload your plots to the project and put their file names in
+%      \figfile{...}{...}. Until a file exists, a labelled box is shown.
+%
+%  Sections 1-5 follow items 1-5 of the report guidelines; Section 6 is
+%  the limitations of your analysis. The link to your code (item 6) goes
+%  at the top. At most 8 pages.
+%  Compile with pdfLaTeX (Overleaf's default setting works), twice.
+%=======================================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+%========================= EDIT THIS =========================
+% Your project title: it sets the heading AND the PDF's title.
+\newcommand{\projecttitle}{Predicting Loan Default in Peer-to-Peer Lending:\texorpdfstring{\\}{ }%
+  Does the Lender's Grade Capture All the Risk?}
+\newif\ifshowhints
+\showhintsfalse     % \showhintsfalse hides every grey instruction line
+%=============================================================
+
+%-------------------------------------------- fonts (no need to edit)
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \IfFileExists{carlito.sty}%
+    {\usepackage[sfdefault]{carlito}}%              Calibri look
+    {\usepackage[scaled=0.92]{helvet}\renewcommand{\familydefault}{\sfdefault}}%
+  \usepackage{courier}
+\else
+  \usepackage[no-math]{fontspec}
+  \setmainfont{Carlito}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+    ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\fi
+
+%----------------------------------------------------------- packages
+\usepackage[margin=18mm,bottom=20mm,columnsep=7mm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\projecttitle},
+            pdfsubject={CSE558 Data Science, Monsoon 2026: Midterm Project Report}}
+
+%------------------------------------------------------------- layout
+\definecolor{eg}{HTML}{7396C4}         % worked example (light blue)
+\definecolor{hintgrey}{gray}{0.58}     % instructions (light grey)
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{3pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\newcommand{\sectionbreak}{\needspace{4\baselineskip}}
+\newcommand{\subsectionbreak}{\needspace{16\baselineskip}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{leftmargin=1.2em, itemsep=2pt, topsep=2pt, parsep=0pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{K}[1]{>{\raggedright\arraybackslash\bfseries\boldmath}p{#1}}  % bold labels
+
+%--------------------------------------------------------- shorthands
+% Instruction line. Delete these as you fill the template in.
+\newcommand{\hint}[1]{\ifshowhints{\footnotesize\itshape\color{hintgrey}#1\par}\fi}
+% Worked example: inline or in a table cell. REPLACE the contents.
+\newcommand{\eg}[1]{\textcolor{eg}{#1}}
+% Worked example running over a whole paragraph.
+\newcommand{\egblock}[1]{{\color{eg}#1\par}}
+% Bold label followed by an example.
+\newcommand{\field}[2]{\textbf{#1}~\eg{#2}\par}
+% Part a)-c) of a test, and a small bold heading.
+\newcommand{\tpart}[2]{\par\needspace{12\baselineskip}\smallskip\textbf{#1)~#2}\par}
+\newcommand{\minihead}[1]{\par\needspace{8\baselineskip}\smallskip\textbf{#1}\par}
+% Column and file names.
+\newcommand{\code}[1]{\texttt{#1}}
+% \figfile{file}{height}: your plot, or a labelled box until the file exists.
+\newcommand{\figfile}[2]{%
+  \IfFileExists{#1}%
+    {\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}%
+    {\fbox{\parbox[c][#2][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      {\centering\small\itshape\color{hintgrey}Your plot: \detokenize{#1}}}}}
+
+%=======================================================================
+%=======================================================================
+%=======================================================================
+%=======================================================================
+%=======================================================================
+\begin{document}
+
+\twocolumn[%
+{\small\bfseries CSE558 Data Science\ \ \textbullet\ \ Midterm Project Report\ \ \textbullet\ \ Monsoon 2026\par}
+\vspace{4pt}
+{\LARGE\bfseries\raggedright\projecttitle\par}
+\vspace{6pt}
+\rule{\linewidth}{1pt}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}K{2.4cm} Y@{}}
+\toprule
+Group name & Works On My Machine \\
+Dataset & kaggle.com/datasets/wordsforthewise/lending-club (version 3) \\
+Code & \href{https://github.com/AnveshanK/Loan-Default-Prediction-DSC-Project-}{github.com/AnveshanK/Loan-Default-Prediction-DSC-Project-} (code and README) \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{2pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}L{0.5cm} L{3.4cm} L{2.3cm} L{4.8cm} Y@{}}
+\toprule
+\textbf{\#} & \textbf{Name} & \textbf{Roll no.} & \textbf{Institute email} & \textbf{Contribution} \\
+\midrule
+1 & Jatin Aggarwal & 2023258 & jatin23258@iiitd.ac.in & Sections 1--3 (with Pratyush); Test 2 \\
+2 & Pratyush Gangwar & 2023395 & pratyush23395@iiitd.ac.in & Sections 1--3 (with Jatin); Test 1 \\
+3 & Anveshan Khanna & 2023116 & anveshan23116@iiitd.ac.in & Section 4; Test 5 \\
+4 & Ujjval Dargar & 2023564 & ujjval23564@iiitd.ac.in & Section 6; Tests 3 and 4 (with Revant) \\
+5 & Revant Gupta & 2023428 & revant23428@iiitd.ac.in & Section 7; Tests 3 and 4 (with Ujjval) \\
+\bottomrule
+\end{tabularx}}
+\vspace{12pt}
+]
+
+%-----------------------------------------------------------------------
+\section{Dataset}
+
+\textbf{Source.} Kaggle, ``Lending Club'' (wordsforthewise, version 3). Lending Club is a US peer-to-peer lender: ordinary investors fund personal loans
+to individual borrowers. \textbf{One row is one issued loan} (2007--2018), with:
+\begin{itemize}
+  \item the borrower's credit report at the time of application;
+  \item the loan terms;
+  \item the outcome: repaid in full, or charged off (\emph{defaulted}).
+\end{itemize}
+
+\textbf{What is raw about it.}
+\begin{itemize}
+  \item Numbers and dates stored as text:
+  \begin{itemize}
+    \item \code{term} = \code{" 36 months"};
+    \item \code{emp\_length} = \code{"10+ years"};
+    \item dates such as \code{"Aug-2003"}.
+  \end{itemize}
+  \item 33 summary lines inside the data (``Total amount funded in policy code 1: \dots'').
+  \item 31.8\% of all cells empty.
+  \item 38 columns recorded only \emph{after} the loan was issued.
+  \item 40\% of loans still running in 2018, so their outcome is unknown.
+  \item Incomes up to \$110M.
+\end{itemize}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{2.9cm} Y Y@{}}
+\toprule
+ & \textbf{Raw file} & \textbf{After encoding} \\
+\midrule
+Instances (rows) & 2{,}260{,}701 & 633{,}528 \\
+Attributes (columns) & 151 & 173 \\
+Instances $\times$ attributes & 341{,}365{,}851 & 109{,}600{,}344 \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Size check.} $633{,}528\times173=109{,}600{,}344\ge3{,}000{,}000$. The arithmetic:
+\begin{itemize}
+  \item After cleaning there are 111 columns. Six are not features: the loan id, the response
+  \code{default}, the split label, the issue date (kept as issue year), and the text \code{grade}
+  and \code{sub\_grade} (replaced by integer ranks). That leaves 105 predictors.
+  \item One-hot encoding turns the 4 nominal columns into $51+14+4+3=72$ columns: US state
+  (51 levels), purpose (14), home ownership (4) and verification status (3).
+  \item Features: $105-4+72=173$.
+\end{itemize}
+
+\minihead{Key features}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.3cm} L{1.4cm} Y@{}}
+\toprule
+\textbf{Feature} & \textbf{Type} & \textbf{Real-world meaning} \\
+\midrule
+\code{default} & nominal & 1 = charged off, 0 = fully paid; \textbf{our response} \\
+\code{grade} & ordinal & Lending Club's risk grade, A (safest) to G; it sets the interest rate \\
+\code{term} & discrete & repayment period, 36 or 60 months \\
+\code{verification\_\allowbreak status} & nominal & whether Lending Club checked the stated income (3 levels) \\
+\code{home\_ownership} & nominal & rent, own, or mortgage \\
+\code{dti} & continuous & debt-to-income: monthly debt payments / monthly income, \% \\
+\code{annual\_inc} & continuous & self-reported income, USD per year \\
+\code{int\_rate} & continuous & interest rate, \% per year \\
+\code{purpose} & nominal & stated reason for the loan (14 levels) \\
+\bottomrule
+\end{tabularx}}
+
+Our full data dictionary gives the type, unit, range and missingness of all 111 cleaned columns:
+21 continuous, 39 discrete, 2 ordinal and 46 nominal (42 of them 0/1 flags), plus the loan id,
+the issue date and the split label ($21+39+2+46+3=111$).
+
+\begin{figure}[!ht]
+  \figfile{fig_cohort.pdf}{4.3cm}
+  \caption{Recent cohorts look safer only because most of their loans had not finished (11\% for
+  2018), so we keep only loans that reached their end date (shaded).}
+\end{figure}
+
+%-----------------------------------------------------------------------
+\section{Data preparation}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.9cm} L{2.3cm} Y@{}}
+\toprule
+\textbf{Issue found} & \textbf{What we did} & \textbf{Why, and not the alternative} \\
+\midrule
+33 summary lines & dropped & file footers with every other field empty: noise, not loans \\
+1{,}584{,}209 loans not yet at their end date & kept loans that had reached maturity by Dec 2018
+ & finished loans from recent years are mostly early repayers or early defaulters, a biased
+   sample (Figure~1). Keeping all finished loans would make 2018 look safer than 2016 \\
+42{,}535 loans from 2007--2011 & dropped & earlier credit policies and the 2008--09 crisis \\
+157 matured but unresolved; 239 joint loans & dropped & outcome unknown; joint income describes two people \\
+\end{tabularx}}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.9cm} L{2.3cm} Y@{}}
+38 post-issue columns (payments, recoveries) & dropped & known only after the outcome, so they would ``predict'' the outcome from itself \\
+30 columns $>$50\% empty; 9 ids/free text/copies; 3 constant & columns deleted & too little data to impute; no information \\
+5 ``months since last delinquency''-type columns, 51--84\% empty & replaced by 0/1 ``ever had'' flags & here missing means \emph{never happened}: a systematic gap, not random \\
+36 numeric columns with small gaps & median imputation + a ``was missing'' flag & median, not mean, because these columns are skewed; the flag keeps the missingness signal (Section~2.1) \\
+\end{tabularx}}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.9cm} L{2.3cm} Y@{}}
+Numbers stored as text & standardised (\code{" 36 months"}$\to$36) & a formatting inconsistency; nothing is lost \\
+Heavy right tails & detected with the boxplot rule and Chebyshev's inequality; 13 heavy-tailed columns (12 money amounts and revolving utilisation) capped at their 99.9th percentile & real but extreme values (Section~2.2) \\
+Ordinal columns & integers only: grade A--G$\to$1--7, sub-grade A1--G5$\to$1--35, \code{emp\_length}$\to$0--10 & integers keep the order; one-hot encoding would throw it away \\
+Nominal columns & one-hot encoded (4 columns$\to$72); \code{zip\_code} dropped & one-hot implies no false order; 900 zip levels add little beyond the state \\
+Duplicates & checked on id and on all columns & 0 found \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Missing values: random or systematic?}
+Before filling a gap we asked \emph{why} it is missing, using a $\chi^2$ test of independence
+between ``is missing'' and default:
+\begin{itemize}
+  \item \textbf{Credit-bureau fields.} Missing for 51.7\% of 2012 loans: 100\% of loans from
+  January to July 2012, and none from October 2012. The gap follows a recording start date, not
+  the borrower. The small default gap (16.8\% vs 15.5\%, $\chi^2=12.4$, $p=0.0004$) reflects
+  early-2012 loans. Median imputation is safe here.
+  \item \textbf{Employment length.} Missing for 5.7\% of loans. Those borrowers default 20.9\% of
+  the time against 14.5\% ($\chi^2=777$, $p<10^{-170}$), so the gap is systematic and
+  informative. This is why every imputed column keeps a ``was missing'' flag.
+\end{itemize}
+
+\subsection{Outliers}
+\begin{itemize}
+  \item \textbf{Boxplot rule.} Values beyond $Q_3+1.5\,\mathrm{IQR}$ are flagged: 4.6\% of incomes
+  (above \$154{,}296), 5.7\% of revolving balances, 3.1\% of loan amounts and no DTI values
+  (no loan has a DTI above 40\%).
+  \item \textbf{Chebyshev's inequality.} At most $1/3^2=11.1\%$ of \emph{any} distribution can lie
+  $3\sigma$ or more from its mean. Income has 0.78\% there, inside the bound but nearly three times
+  the 0.27\% of a normal distribution: a heavy right tail.
+  \item \textbf{What we did.} An outlier is not automatically an error: these are high earners and
+  large loans. We keep them and cap only the most extreme 0.1\%: 581 incomes above \$550{,}000,
+  the highest being \$9M.
+\end{itemize}
+
+\begin{figure}[!htb]
+  \figfile{fig_income.pdf}{4.1cm}
+  \caption{Income is right-skewed, with a long tail of real high earners that the boxplot flags as
+  outliers (exploration set).}
+\end{figure}
+
+%-----------------------------------------------------------------------
+\section{What changed after preparation}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.7cm} L{1.9cm} Y@{}}
+\toprule
+\textbf{Measure} & \textbf{Before} & \textbf{After} \\
+\midrule
+Rows & 2{,}260{,}701 & 633{,}528 \\
+Columns & 151 & 111 (173 features after encoding) \\
+Empty cells & 31.8\% & 0 \\
+Loans with a known outcome & 1{,}345{,}310 (59.5\%) & 633{,}528 (100\%) \\
+Default rate & 19.96\% (finished loans) & 14.85\% (matured loans) \\
+Highest income & \$110{,}000{,}000 & \$550{,}000 (cap) \\
+Duplicate rows & 0 & 0 \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Gained.} An outcome known for every loan, numeric columns where there was text, and no
+empty cells.
+
+\textbf{Lost.} 1{,}627{,}173 rows (72\%):
+\begin{itemize}
+  \item 1{,}584{,}209 loans that had not reached their end date, including 671{,}757 that had
+  already finished but were dropped to avoid the bias in Figure~1;
+  \item 42{,}535 loans from 2007--2011;
+  \item 396 unresolved or joint loans;
+  \item 33 summary lines.
+\end{itemize}
+
+\textbf{Time period.} Loans issued 2012--2015 that had reached their scheduled end date by
+December 2018: 36-month loans issued 2012--2015 and 60-month loans issued 2012--2013.
+
+\textbf{Exploration/confirmation split.} Before any exploration, we held out 30\% of the loans
+as a confirmation set, stratified by issue year $\times$ term $\times$ default, with
+\textbf{seed 558}.
+\begin{itemize}
+  \item 443{,}471 exploration and 190{,}057 confirmation loans, with a 14.85\% default rate in
+  both.
+  \item Every figure and choice below uses the exploration set; every test uses only the
+  confirmation set.
+\end{itemize}
+
+%-----------------------------------------------------------------------
+\section{Basic questions and problem statement}
+
+\textbf{Project goal.} Predict whether a peer-to-peer loan will be repaid or will default, and
+understand which loan and borrower characteristics drive that risk. In our data 14.9\% of loans
+default. This report finds those characteristics with hypothesis tests.
+
+\minihead{Describing the data (exploration set)}
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}L{1.45cm} Y Y Y Y Y Y@{}}
+\toprule
+\textbf{Feature} & \textbf{Mean} & \textbf{Median} & \textbf{Trim.\ mean} & \textbf{SD} & \textbf{Skew} & \textbf{Kurt.} \\
+\midrule
+Loan, \$ & 13{,}209 & 11{,}000 & 12{,}324 & 8{,}057 & 0.91 & 3.2 \\
+Rate, \% & 12.5 & 12.3 & 12.2 & 4.2 & 0.49 & 2.9 \\
+Income, \$ & 72{,}860 & 62{,}000 & 65{,}883 & 47{,}408 & 3.36 & 24.1 \\
+DTI, \% & 17.8 & 17.3 & 17.6 & 8.2 & 0.24 & 2.5 \\
+FICO & 696 & 687 & 692 & 30 & 1.36 & 5.1 \\
+\bottomrule
+\end{tabularx}}
+
+\textit{Trimmed mean drops the top and bottom 10\%; skew is the third moment ratio
+$\mu_3/\sigma^3$ (normal = 0); kurtosis is $\mu_4/\sigma^4$ (normal = 3).}
+
+\begin{itemize}
+  \item \textbf{Income is the most lopsided.} Mean above median, skew 3.4 and kurtosis 24 (heavy
+  tails), so we summarise it with the median.
+  \item \textbf{DTI is close to symmetric.} Its mean is close to its median, and its kurtosis is
+  2.5 (flatter than a normal).
+\end{itemize}
+
+\begin{figure}[!ht]
+  \figfile{fig_grade.pdf}{3.2cm}
+  \caption{The grade sorts risk: default rises from 5.5\% in grade A to 39.5\% in grade G
+  (exploration set).}
+\end{figure}
+
+\minihead{Basic questions anyone would ask}
+\begin{enumerate}[label=\arabic*.]
+  \item Do lower grades default more? Yes: 5.5\% in A to 39.5\% in G (Figure~3).
+  \item Do higher earners default less? Yes: 19.2\% in the lowest income fifth, 10.7\% in the highest.
+  \item Does a higher interest rate go with more default? Yes: 5.6\% default in the cheapest
+  fifth of loans (rate 5.3--8.2\%) against 25.9\% in the most expensive fifth (15.8--29\%).
+  \item Which purpose is riskiest? Small business, 23.5\%, against 14.9\% overall.
+\end{enumerate}
+
+\textbf{Why we compare within one grade.} The grade is a strong confounder. Riskier grades have
+far more 60-month loans (3\% in grade A, 96\% in grade G) and more verified incomes (21\% vs
+71\%). On the exploration set, the term gap is 13.0 points across all grades but 5.7 points within
+grade C: more than half the apparent effect is really the grade.
+
+Holding the grade fixed also holds the price nearly fixed: 98\% of grade-C loans pay 12--17.3\%.
+So any default gap we find inside one grade is risk the grade did not already capture.
+
+\textbf{Why grade C.} Chosen on the exploration set because it is:
+\begin{itemize}
+  \item large: 119{,}876 exploration loans and 51{,}519 confirmation loans;
+  \item mid-risk: an 18.4\% default rate;
+  \item mixed on both terms: 31\% of its 2012--13 loans are 60-month;
+  \item mixed on every verification and home-ownership level.
+\end{itemize}
+
+\begin{figure}[!ht]
+  \figfile{fig_groups.pdf}{3.9cm}
+  \caption{Within grade C (exploration set), where all borrowers pay about the same rate, default is higher for
+  60-month loans, verified incomes (``full'' and ``source'') and renters.}
+\end{figure}
+
+\begin{figure}[!ht]
+  \figfile{fig_dti.pdf}{2.6cm}
+  \caption{Within grade C (exploration set), defaulters' DTI is only slightly higher (mean 19.8 vs 18.6), and the
+  two boxes overlap almost entirely.}
+\end{figure}
+
+\minihead{Our problem statements (all within grade C)}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{P1 (primary).} Do 60-month loans default more often than 36-month loans?
+
+\smallskip
+\textbf{P2.} Is default independent of whether Lending Club verified the borrower's income?
+
+\smallskip
+\textbf{P3.} Do borrowers who default have a higher average DTI than those who repay?
+
+\smallskip
+\textbf{P4.} Is default independent of the borrower's home ownership (rent, own, mortgage)?
+\end{minipage}}
+
+\textbf{Why P1 is primary.} The borrower chooses the term at application, so a lender can act on
+it before lending.
+
+\textbf{How they differ from the basic questions.}
+\begin{itemize}
+  \item Questions 1--4 compare borrowers \emph{across} grades or incomes, so they mostly
+  rediscover the grade.
+  \item P1--P4 compare borrowers who pay the same price. A difference there is risk the grade
+  missed, and each test could easily have found no difference.
+  \item The answers tell a default model which features to use on top of the grade.
+\end{itemize}
+
+\textbf{Correlation is not causation.} Term, verification and home ownership are not randomly
+assigned: borrowers choose the term and where they live, and Lending Club chose whom to verify.
+We therefore claim association only. A causal claim would need, for example, a randomised offer
+of loan terms.
+
+%-----------------------------------------------------------------------
+\section{Statistical inferences}
+
+\textbf{Common setup.}
+\begin{itemize}
+  \item \textbf{Data.} The 51{,}519 grade-C loans of the confirmation set.
+  \item \textbf{Fixed in advance.} The hypotheses, $\alpha=0.05$ and the smallest difference that
+  matters were fixed before running any test.
+  \item \textbf{Formulas.} z and t statistics take the form (estimate $-$ value under $H_0$) /
+  standard error; $\chi^2$ and F statistics are ratios.
+  \item \textbf{Confidence intervals.} Estimate $\pm1.96\times$SE. For the one-sided Tests 1 and 4
+  we also give the one-sided 95\% lower bound; the two-sided CI shows how large the gap is.
+  \item \textbf{Follow-up comparisons.} When a $\chi^2$ test has three groups, we compare each
+  pair using a Bonferroni-adjusted 98.3\% CI: each pair is tested at $0.05/3$, so all three
+  together keep a 5\% false-alarm risk.
+  \item \textbf{Why 2 points matters for default rates.} Within grade C, each sub-grade step
+  (C1 to C5) raises default by about 1.4 points, so a 2-point gap is more than a sub-grade's
+  worth of risk.
+  \item \textbf{Deciding what matters.} With this many loans even tiny gaps are ``significant'',
+  so we judge practical importance by whether the CI clears the smallest difference that matters.
+\end{itemize}
+
+%------------------------------------------------------------ T1
+\subsection*{Test 1 (P1): 60-month vs 36-month loans}
+\tpart{a}{Hypotheses, written before running the test}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+$H_0$ & $p_{60}-p_{36}\le0$ (default rates) \\
+$H_1$ & $p_{60}-p_{36}>0$ \\
+Significance level & $\alpha=0.05$ \\
+Side & one-sided (right): a longer loan has more months in which to default \\
+Test & two-proportion z-test with pooled rate \\
+Smallest difference that matters & 2 percentage points \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Data.} Grade-C loans issued 2012--13 (15{,}031), since 60-month loans issued later had not
+finished.
+
+\tpart{b}{Other tests we considered}
+\textbf{Why this test.} Two independent groups and a 0/1 outcome make this a comparison of two
+proportions.
+\begin{itemize}
+  \item \textbf{Pooled rate.} Under $H_0$ both groups share one default rate, so we pool them to
+  estimate it.
+  \item \textbf{Normal approximation.} Needs at least 15 defaults and 15 repayments per group;
+  the smallest count here is 1{,}036.
+\end{itemize}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.3cm} Y@{}}
+\toprule
+\textbf{Also considered} & \textbf{Why not, and what it gives} \\
+\midrule
+One-sample z for a proportion & compares one group with a fixed value; we have two groups \\
+$\chi^2$ independence, 2$\times$2 & equivalent but two-sided only; run: $\chi^2=78.81=z^2$ \\
+Two-sample t-test & for means of measurements; for 0/1 outcomes the two-proportion form is the right one \\
+Unpooled z & SE without pooling; run: $z=8.51$, same decision \\
+\bottomrule
+\end{tabularx}}
+
+\tpart{c}{Result}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+Rates & 60-month: 1{,}036/4{,}688 = 22.1\%; 36-month: 1{,}665/10{,}343 = 16.1\%; pooled 18.0\% \\
+Estimate & $p_{60}-p_{36}=+6.0$ points \\
+95\% confidence interval & $+4.6$ to $+7.4$ points \\
+One-sided 95\% lower bound & $+4.8$ points \\
+Test statistic & $z=0.0600/0.00676=8.88$ (critical value 1.645) \\
+Degrees of freedom & none (a z-test uses the normal distribution) \\
+p-value & $3.4\times10^{-19}$ \\
+Decision & reject $H_0$ \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Does it matter?} Yes. Among loans of the same grade, 60-month loans default about 6 points
+more often, and even the one-sided lower bound (4.8) lies above 2 points.
+
+%------------------------------------------------------------ T2
+\subsection*{Test 2 (P2): income verification and default}
+\tpart{a}{Hypotheses, written before running the test}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+$H_0$ & default is independent of verification status \\
+$H_1$ & default depends on verification status \\
+Significance level & $\alpha=0.05$ \\
+Side & right tail of $\chi^2$ (large values mean disagreement with $H_0$) \\
+Test & $\chi^2$ test of independence, 3$\times$2 table \\
+Smallest difference that matters & 2 percentage points between any two groups \\
+\bottomrule
+\end{tabularx}}
+
+\tpart{b}{Other tests we considered}
+\textbf{Why this test.} Two categorical variables (verification: 3 levels; default: 2) from one
+sample call for a $\chi^2$ test of independence, with expected counts from row total $\times$
+column total / grand total. The smallest expected count is 2{,}503, far above 5.
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.3cm} Y@{}}
+\toprule
+\textbf{Also considered} & \textbf{Why not, and what it gives} \\
+\midrule
+Three pairwise two-proportion z-tests at 5\% & three tests at 5\% each raise the false-alarm risk; used only as Bonferroni-adjusted follow-ups (largest gap: $z=8.47$) \\
+$\chi^2$ goodness of fit & compares one variable with a claimed split, not two variables with each other \\
+\bottomrule
+\end{tabularx}}
+
+\tpart{c}{Result}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+Default rates & not verified 15.9\% (13{,}657); source verified 18.8\% (18{,}613); verified 19.6\% (19{,}249) \\
+Estimate & verified $-$ not verified $=+3.6$ points \\
+95\% confidence interval & $+2.8$ to $+4.5$ points; Bonferroni 98.3\%: $+2.6$ to $+4.7$ \\
+Test statistic (d.f.) & $\chi^2=74.7$ (2); critical value 5.99 \\
+p-value & $5.9\times10^{-17}$ \\
+Decision & reject $H_0$ \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Does it matter?} Yes.
+\begin{itemize}
+  \item Lending Club either did not check the income (\emph{not verified}), checked where it comes
+  from (\emph{source verified}), or checked the amount itself (\emph{verified}).
+  \item Verified borrowers default \textbf{3.6 points more} than unverified ones in the same
+  grade. Even the Bonferroni-adjusted CI (2.6 to 4.7) lies above 2 points.
+  \item Source-verified borrowers also default more than unverified ones ($+2.8$ points). The two
+  kinds of checking differ by only \textbf{0.8 points}: what matters is \emph{whether} the income
+  was checked, not how.
+  \item A likely reason is that Lending Club asked for proof of income when an application looked
+  doubtful. Verification would then mark risk rather than reduce it.
+\end{itemize}
+
+%------------------------------------------------------------ T3, T4
+\subsection*{Tests 3 and 4 (P3): DTI of defaulters vs repayers}
+P3 compares two group means. The standard two-sample t-test pools the two variances, which is
+valid only if they are equal. So we first test equal variances with an F-test (Test 3), then
+compare the means with the t-test (Test 4).
+
+\tpart{a}{Hypotheses, written before running the tests}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+Test 3: $H_0$ / $H_1$ & $\sigma_1^2=\sigma_2^2$ / $\sigma_1^2\neq\sigma_2^2$ (two-sided) \\
+Test 4: $H_0$ / $H_1$ & $\mu_{\text{default}}-\mu_{\text{paid}}\le0$ / $>0$ (one-sided, right) \\
+Significance level & $\alpha=0.05$ for both \\
+Tests & Test 3: F-test for two variances; Test 4: two-sample t-test, pooled if Test 3 does not reject \\
+Smallest difference that matters & Test 3: variance ratio outside 0.8--1.25; Test 4: 2 DTI points \\
+\bottomrule
+\end{tabularx}}
+
+\begin{itemize}
+  \item \textbf{Why one-sided for Test 4.} More debt per dollar of income should mean more risk,
+  not less.
+  \item \textbf{Why 2 points.} About \$100 a month of extra debt payments at the median income of
+  \$62{,}000.
+\end{itemize}
+
+\tpart{b}{Other tests we considered}
+\textbf{Why the F-test (Test 3).} It is the standard test for comparing two variances: the ratio
+of the sample variances follows an F distribution when the two population variances are equal.
+It assumes normal data, and DTI is close to symmetric but flatter than normal, so we checked it
+with tests that do not assume normality.
+
+\textbf{Why the t-test (Test 4).} We compare two independent groups on a continuous measurement
+with an unknown $\sigma$. With 9{,}443 and 42{,}076 loans, the central limit theorem makes both
+sample means close to normal even though DTI itself is not.
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.3cm} Y@{}}
+\toprule
+\textbf{Also considered} & \textbf{Why not, and what it gives} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{For Test 3 (equal variances)}} \\
+Levene's test & does not assume normality; run: $W=1.03$, $p=0.31$, same decision \\
+Brown--Forsythe test & Levene's test around the median, robust to skew; run: $W=0.69$, $p=0.40$ \\
+Bartlett's test & assumes normality, like the F-test; run: $T=1.04$, $p=0.31$ \\
+$\chi^2$ test for a variance & compares one variance with a fixed value; we have two groups \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{For Test 4 (means)}} \\
+z-test for two means & needs the population $\sigma$, which we do not know \\
+Welch t-test & for unequal variances, which Test 3 rules out; run: $t=14.72$ (14{,}078 d.f.), same decision \\
+Paired t-test & no borrower is in both groups \\
+t-test for correlation & DTI vs default, $r=0.064$: $t=r\sqrt{n-2}/\sqrt{1-r^2}=14.64$, identical to the pooled t \\
+\bottomrule
+\end{tabularx}}
+
+\tpart{c}{Results}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Test 3: F-test}} \\
+SDs & defaulted 8.30 ($n=9{,}443$); repaid 8.37 ($n=42{,}076$) \\
+Statistic (d.f.) & $F=s_1^2/s_2^2=0.984$ (9{,}442, 42{,}075); critical 0.969 and 1.032 \\
+p-value; decision & 0.31; do not reject: pool \\
+95\% CI for $\sigma_1^2/\sigma_2^2$ & 0.953 to 1.015 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Test 4: pooled t-test}} \\
+Estimate & $19.85-18.46=+1.39$ DTI points \\
+95\% confidence interval & $+1.21$ to $+1.58$ \\
+One-sided 95\% lower bound & $+1.24$ \\
+Statistic (d.f.) & $t=1.39/0.0951=14.64$ (51{,}517); critical 1.645 \\
+p-value; decision & $9\times10^{-49}$; reject $H_0$ \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Does it matter?}
+\begin{itemize}
+  \item \textbf{Test 3.} The spreads match, the whole CI for their ratio lies within 0.8--1.25,
+  and Levene's, Brown--Forsythe's and Bartlett's tests agree, so pooling was right.
+  \item \textbf{Test 4: real, but too small to matter.} Defaulters do carry more debt, but the
+  whole CI lies below 2 points, and the boxes in Figure~5 almost coincide.
+  \item \textbf{What it means.} Within a grade, DTI adds little, plausibly because Lending Club
+  already used it to set the grade.
+\end{itemize}
+
+%------------------------------------------------------------ T5
+\subsection*{Test 5 (P4): home ownership and default}
+\tpart{a}{Hypotheses, written before running the test}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+$H_0$ & default is independent of home ownership \\
+$H_1$ & default depends on home ownership \\
+Significance level & $\alpha=0.05$ \\
+Side & right tail of $\chi^2$ \\
+Test & $\chi^2$ test of independence, 3$\times$2 table \\
+Smallest difference that matters & 2 percentage points between any two groups \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Data.} 51{,}510 loans: the 9 loans with ``other'' home ownership are left out.
+
+\tpart{b}{Other tests we considered}
+\textbf{Why this test.} As in Test 2: one categorical variable with three levels against default,
+from one sample. The smallest expected count is 962.
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.3cm} Y@{}}
+\toprule
+\textbf{Also considered} & \textbf{Why not, and what it gives} \\
+\midrule
+Two-proportion z-test, renters vs owners & would merge ``own'' and ``mortgage'', which differ; used only as Bonferroni-adjusted follow-ups (renters vs mortgage holders: $z=10.33$) \\
+t-test for correlation & home ownership has no order, so a correlation coefficient is not meaningful \\
+\bottomrule
+\end{tabularx}}
+
+\tpart{c}{Result}
+{\small
+\begin{tabularx}{\linewidth}{@{}K{3.3cm} Y@{}}
+\toprule
+Default rates & mortgage 16.4\% (22{,}800); own 18.9\% (5{,}245); rent 20.1\% (23{,}465) \\
+Estimate & rent $-$ mortgage $=+3.7$ points \\
+95\% confidence interval & $+3.0$ to $+4.4$ points; Bonferroni 98.3\%: $+2.9$ to $+4.6$ \\
+Test statistic (d.f.) & $\chi^2=107.5$ (2); critical value 5.99 \\
+p-value & $4.6\times10^{-24}$ \\
+Decision & reject $H_0$ \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Does it matter?} Yes.
+\begin{itemize}
+  \item Renters default 3.7 points more than mortgage holders of the same grade, and even the
+  Bonferroni-adjusted CI lies above 2 points.
+  \item Outright owners sit in between: $+2.5$ points over mortgage holders (adjusted CI $+1.1$ to
+  $+3.9$, which straddles 2) and 1.2 points below renters (rent $-$ own: adjusted CI $-0.2$ to $+2.7$).
+  \item A mortgage requires a lender's earlier approval, so it may itself signal creditworthiness.
+\end{itemize}
+
+%-----------------------------------------------------------------------
+\section{Findings and next steps}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.9cm} L{2.2cm} Y@{}}
+\toprule
+\textbf{Question} & \textbf{Answer} & \textbf{Matters?} \\
+\midrule
+P1 term & 60-month +6.0 pts & yes: about 4 sub-grades' worth of risk \\
+P2 verification & verified +3.6 pts & yes: verified borrowers are riskier, not safer \\
+P3 DTI & +1.4 DTI points & no: real but small; the grade already reflects DTI \\
+P4 home & renters +3.7 pts & yes: mortgage holders are the safest \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{What this means for predicting default.}
+\begin{itemize}
+  \item Even among borrowers who pay the same rate, loan term, income verification and home
+  ownership carry real, unpriced risk. A default model should use them alongside the grade.
+  \item DTI adds little once the grade is known.
+  \item The same gaps appear in grades B, D and E, so grade C is typical of the middle grades.
+\end{itemize}
+
+\textbf{Next steps.}
+\begin{itemize}
+  \item \textbf{Models.} Train classifiers that predict \code{default} (logistic regression and
+  decision trees), and group borrowers with clustering.
+  \item \textbf{Validation.} Validate every model on held-out loans.
+  \item \textbf{Scaling.} Compare training on all 633{,}528 loans with training on smaller
+  summaries of the data: random samples, and a random projection of the 173 features to far
+  fewer dimensions.
+\end{itemize}
+
+%-----------------------------------------------------------------------
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{Association, not cause.} Borrowers choose the term and where they live, and
+  Lending Club chose whom to verify.
+  \item \textbf{One grade.} The tests cover grade C, 2012--2015 (2012--2013 for P1).
+  \begin{itemize}
+    \item In grades B, D and E the same comparisons point the same way.
+    \item In grade A the gaps are small (verified $+0.3$ points).
+    \item Grades F and G have too few loans in some groups.
+  \end{itemize}
+  \item \textbf{60-month loans only from 2012--2013.} 60-month loans issued in 2014--2015 had not
+  finished by 2018, so our data has 36-month loans from 2012--2015 but 60-month loans only from
+  2012--2013. Verification and home ownership are linked to the term (in 2012--13, 46\% of
+  verified borrowers took 60-month loans, against 1\% of unverified ones), so Tests 2--5 could be tilted.
+  \begin{itemize}
+    \item As a check, we re-ran them on the 46{,}831 36-month loans, which are fully observed in
+    every year.
+    \item The conclusions hold: verified $+3.0$ points (Bonferroni CI 1.95 to 4.1, just touching
+    the 2-point line), renters $+4.2$ (3.3 to 5.1), DTI $+1.43$ (1.23 to 1.63).
+  \end{itemize}
+  \item \textbf{Loans are not fully independent.} Loans issued in the same month share economic
+  conditions, so the true uncertainty is somewhat larger than our CIs. With p-values this far
+  below 0.05, the decisions would not change.
+  \item \textbf{The F-test assumes normal data.} DTI is close to symmetric (skew 0.24) but flatter
+  than normal. Levene's and Brown--Forsythe's tests, which do not assume normality, agree with it,
+  and the Welch t-test, which does not need equal variances, gives the same answer.
+  \item \textbf{No default dates.} We cannot tell ``defaults more'' from ``defaults later''.
+\end{itemize}
+
+\end{document}

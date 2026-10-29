@@ -1,0 +1,112 @@
+column,type,unit,range,meaning,pct_missing_raw_file,n_missing_cohort_before_impute,pct_missing_after
+id,identifier,-,56705 to 6.86169e+07,loan id (not a feature),0.0,0,0.0
+loan_amnt,continuous,USD,1000 to 35000,amount the borrower asked for,0.0,0,0.0
+term,discrete,months,36 to 60,"repayment period, 36 or 60",0.0,0,0.0
+int_rate,continuous,% per year,5.32 to 28.99,interest rate set from the sub-grade,0.0,0,0.0
+installment,continuous,USD/month,4.93 to 1445.46,monthly payment,0.0,0,0.0
+grade,ordinal,-,7 levels,Lending Club risk grade A (safest) to G,0.0,0,0.0
+sub_grade,ordinal,-,35 levels,finer grade A1..G5; sets the interest rate,0.0,0,0.0
+emp_length,discrete,years,0 to 10,"years in current job, 10 = 10 or more",6.5,36452,0.0
+home_ownership,nominal,-,4 levels,"rent, own, mortgage or other",0.0,0,0.0
+annual_inc,continuous,USD/year,3000 to 550000,self-reported income (capped at 99.9th pct),0.0,0,0.0
+verification_status,nominal,-,3 levels,whether Lending Club checked the income,0.0,0,0.0
+issue_d,date,month,2012-01 to 2015-12,month the loan was issued,0.0,0,0.0
+purpose,nominal,-,14 levels,borrower's stated reason for the loan,0.0,0,0.0
+addr_state,nominal,-,51 levels,borrower's US state,0.0,0,0.0
+dti,continuous,%,0 to 39.99,"monthly debt payments / monthly income, excluding this loan",0.08,0,0.0
+delinq_2yrs,discrete,count,0 to 30,30+ day late payments in the last 2 years,0.0,0,0.0
+inq_last_6mths,discrete,count,0 to 8,credit enquiries in the last 6 months,0.0,0,0.0
+open_acc,discrete,count,0 to 84,open credit lines,0.0,0,0.0
+pub_rec,discrete,count,0 to 86,derogatory public records,0.0,0,0.0
+revol_bal,continuous,USD,0 to 257239,revolving (credit-card) balance,0.0,0,0.0
+revol_util,continuous,%,0 to 102.8,revolving balance / revolving limit,0.08,328,0.0
+total_acc,discrete,count,2 to 169,credit lines ever opened,0.0,0,0.0
+collections_12_mths_ex_med,discrete,count,0 to 20,credit-bureau count,0.01,0,0.0
+acc_now_delinq,discrete,count,0 to 14,credit-bureau count,0.0,0,0.0
+tot_coll_amt,continuous,USD,0 to 23648.1,credit-bureau amount,3.11,27741,0.0
+tot_cur_bal,continuous,USD,0 to 1.19889e+06,credit-bureau amount,3.11,27741,0.0
+total_rev_hi_lim,continuous,USD,0 to 330143,credit-bureau amount,3.11,27741,0.0
+acc_open_past_24mths,discrete,count,0 to 64,credit-bureau count,2.21,7495,0.0
+avg_cur_bal,continuous,USD,0 to 139002,credit-bureau amount,3.11,27752,0.0
+bc_open_to_buy,continuous,USD,0 to 126272,credit-bureau amount,3.32,13613,0.0
+bc_util,continuous,%,0 to 339.6,credit-bureau percentage,3.37,14024,0.0
+chargeoff_within_12_mths,discrete,count,0 to 10,credit-bureau count,0.01,0,0.0
+delinq_amnt,continuous,USD,0 to 643.65,credit-bureau amount,0.0,0,0.0
+mo_sin_old_il_acct,discrete,months,0 to 724,months since a credit-bureau event,6.15,49758,0.0
+mo_sin_old_rev_tl_op,discrete,months,3 to 851,months since a credit-bureau event,3.11,27742,0.0
+mo_sin_rcnt_rev_tl_op,discrete,months,0 to 372,months since a credit-bureau event,3.11,27742,0.0
+mo_sin_rcnt_tl,discrete,months,0 to 263,months since a credit-bureau event,3.11,27741,0.0
+mort_acc,discrete,count,0 to 47,credit-bureau count,2.21,7495,0.0
+mths_since_recent_bc,discrete,months,0 to 616,months since a credit-bureau event,3.25,13160,0.0
+mths_since_recent_inq,discrete,months,0 to 25,months since a credit-bureau event,13.07,74503,0.0
+num_accts_ever_120_pd,discrete,count,0 to 35,credit-bureau count,3.11,27741,0.0
+num_actv_bc_tl,discrete,count,0 to 30,credit-bureau count,3.11,27741,0.0
+num_actv_rev_tl,discrete,count,0 to 52,credit-bureau count,3.11,27741,0.0
+num_bc_sats,discrete,count,0 to 57,credit-bureau count,2.59,16055,0.0
+num_bc_tl,discrete,count,0 to 65,credit-bureau count,3.11,27741,0.0
+num_il_tl,discrete,count,0 to 150,credit-bureau count,3.11,27741,0.0
+num_op_rev_tl,discrete,count,0 to 67,credit-bureau count,3.11,27741,0.0
+num_rev_accts,discrete,count,0 to 105,credit-bureau count,3.11,27742,0.0
+num_rev_tl_bal_gt_0,discrete,count,0 to 45,credit-bureau count,3.11,27741,0.0
+num_sats,discrete,count,0 to 84,credit-bureau count,2.59,16055,0.0
+num_tl_120dpd_2m,discrete,count,0 to 6,credit-bureau count,6.8,48681,0.0
+num_tl_30dpd,discrete,count,0 to 4,credit-bureau count,3.11,27741,0.0
+num_tl_90g_dpd_24m,discrete,count,0 to 30,credit-bureau count,3.11,27741,0.0
+num_tl_op_past_12m,discrete,count,0 to 30,credit-bureau count,3.11,27741,0.0
+pct_tl_nvr_dlq,continuous,%,7.7 to 100,credit-bureau percentage,3.12,27894,0.0
+percent_bc_gt_75,continuous,%,0 to 100,credit-bureau percentage,3.34,13968,0.0
+pub_rec_bankruptcies,discrete,count,0 to 12,credit-bureau count,0.06,0,0.0
+tax_liens,discrete,count,0 to 85,credit-bureau count,0.01,0,0.0
+tot_hi_cred_lim,continuous,USD,0 to 1.34916e+06,credit-bureau amount,3.11,27741,0.0
+total_bal_ex_mort,continuous,USD,0 to 411369,credit-bureau amount,2.21,7495,0.0
+total_bc_limit,continuous,USD,0 to 163655,credit-bureau amount,2.21,7495,0.0
+total_il_high_credit_limit,continuous,USD,0 to 348383,credit-bureau amount,3.11,27741,0.0
+default,nominal (binary),0/1,0 to 1,"RESPONSE: 1 = Charged Off, 0 = Fully Paid",,0,0.0
+fico,discrete,score 300-850,662 to 847.5,FICO score at application (range midpoint),,0,0.0
+ever_last_delinq,nominal (binary),0/1,0 to 1,1 if the borrower ever had: last delinq,,0,0.0
+ever_last_record,nominal (binary),0/1,0 to 1,1 if the borrower ever had: last record,,0,0.0
+ever_last_major_derog,nominal (binary),0/1,0 to 1,1 if the borrower ever had: last major derog,,0,0.0
+ever_recent_bc_dlq,nominal (binary),0/1,0 to 1,1 if the borrower ever had: recent bc dlq,,0,0.0
+ever_recent_revol_delinq,nominal (binary),0/1,0 to 1,1 if the borrower ever had: recent revol delinq,,0,0.0
+emp_length_missing,nominal (binary),0/1,0 to 1,1 if emp_length was missing and median-filled,,0,0.0
+credit_history_months,discrete,months,36 to 852,issue date minus earliest credit line,,0,0.0
+issue_year,discrete,year,2012 to 2015,year the loan was issued,,0,0.0
+initial_list_whole,nominal (binary),0/1,0 to 1,listed as a whole loan (1) or fractional,,0,0.0
+grade_num,discrete,rank 1-7,1 to 7,grade as an integer rank (the encoded form),,0,0.0
+sub_grade_num,discrete,rank 1-35,1 to 35,sub_grade as an integer rank (the encoded form),,0,0.0
+split,bookkeeping,-,2 levels,exploration or confirmation set (not a feature),,0,0.0
+log_annual_inc,continuous,log USD,8.00637 to 13.2177,natural log of annual_inc,,0,0.0
+tot_coll_amt_missing,nominal (binary),0/1,0 to 1,1 if tot_coll_amt was missing and median-filled,,0,0.0
+tot_cur_bal_missing,nominal (binary),0/1,0 to 1,1 if tot_cur_bal was missing and median-filled,,0,0.0
+total_rev_hi_lim_missing,nominal (binary),0/1,0 to 1,1 if total_rev_hi_lim was missing and median-filled,,0,0.0
+acc_open_past_24mths_missing,nominal (binary),0/1,0 to 1,1 if acc_open_past_24mths was missing and median-filled,,0,0.0
+avg_cur_bal_missing,nominal (binary),0/1,0 to 1,1 if avg_cur_bal was missing and median-filled,,0,0.0
+bc_open_to_buy_missing,nominal (binary),0/1,0 to 1,1 if bc_open_to_buy was missing and median-filled,,0,0.0
+bc_util_missing,nominal (binary),0/1,0 to 1,1 if bc_util was missing and median-filled,,0,0.0
+mo_sin_old_il_acct_missing,nominal (binary),0/1,0 to 1,1 if mo_sin_old_il_acct was missing and median-filled,,0,0.0
+mo_sin_old_rev_tl_op_missing,nominal (binary),0/1,0 to 1,1 if mo_sin_old_rev_tl_op was missing and median-filled,,0,0.0
+mo_sin_rcnt_rev_tl_op_missing,nominal (binary),0/1,0 to 1,1 if mo_sin_rcnt_rev_tl_op was missing and median-filled,,0,0.0
+mo_sin_rcnt_tl_missing,nominal (binary),0/1,0 to 1,1 if mo_sin_rcnt_tl was missing and median-filled,,0,0.0
+mort_acc_missing,nominal (binary),0/1,0 to 1,1 if mort_acc was missing and median-filled,,0,0.0
+mths_since_recent_bc_missing,nominal (binary),0/1,0 to 1,1 if mths_since_recent_bc was missing and median-filled,,0,0.0
+mths_since_recent_inq_missing,nominal (binary),0/1,0 to 1,1 if mths_since_recent_inq was missing and median-filled,,0,0.0
+num_accts_ever_120_pd_missing,nominal (binary),0/1,0 to 1,1 if num_accts_ever_120_pd was missing and median-filled,,0,0.0
+num_actv_bc_tl_missing,nominal (binary),0/1,0 to 1,1 if num_actv_bc_tl was missing and median-filled,,0,0.0
+num_actv_rev_tl_missing,nominal (binary),0/1,0 to 1,1 if num_actv_rev_tl was missing and median-filled,,0,0.0
+num_bc_sats_missing,nominal (binary),0/1,0 to 1,1 if num_bc_sats was missing and median-filled,,0,0.0
+num_bc_tl_missing,nominal (binary),0/1,0 to 1,1 if num_bc_tl was missing and median-filled,,0,0.0
+num_il_tl_missing,nominal (binary),0/1,0 to 1,1 if num_il_tl was missing and median-filled,,0,0.0
+num_op_rev_tl_missing,nominal (binary),0/1,0 to 1,1 if num_op_rev_tl was missing and median-filled,,0,0.0
+num_rev_accts_missing,nominal (binary),0/1,0 to 1,1 if num_rev_accts was missing and median-filled,,0,0.0
+num_rev_tl_bal_gt_0_missing,nominal (binary),0/1,0 to 1,1 if num_rev_tl_bal_gt_0 was missing and median-filled,,0,0.0
+num_sats_missing,nominal (binary),0/1,0 to 1,1 if num_sats was missing and median-filled,,0,0.0
+num_tl_120dpd_2m_missing,nominal (binary),0/1,0 to 1,1 if num_tl_120dpd_2m was missing and median-filled,,0,0.0
+num_tl_30dpd_missing,nominal (binary),0/1,0 to 1,1 if num_tl_30dpd was missing and median-filled,,0,0.0
+num_tl_90g_dpd_24m_missing,nominal (binary),0/1,0 to 1,1 if num_tl_90g_dpd_24m was missing and median-filled,,0,0.0
+num_tl_op_past_12m_missing,nominal (binary),0/1,0 to 1,1 if num_tl_op_past_12m was missing and median-filled,,0,0.0
+pct_tl_nvr_dlq_missing,nominal (binary),0/1,0 to 1,1 if pct_tl_nvr_dlq was missing and median-filled,,0,0.0
+percent_bc_gt_75_missing,nominal (binary),0/1,0 to 1,1 if percent_bc_gt_75 was missing and median-filled,,0,0.0
+tot_hi_cred_lim_missing,nominal (binary),0/1,0 to 1,1 if tot_hi_cred_lim was missing and median-filled,,0,0.0
+total_bal_ex_mort_missing,nominal (binary),0/1,0 to 1,1 if total_bal_ex_mort was missing and median-filled,,0,0.0
+total_bc_limit_missing,nominal (binary),0/1,0 to 1,1 if total_bc_limit was missing and median-filled,,0,0.0
+total_il_high_credit_limit_missing,nominal (binary),0/1,0 to 1,1 if total_il_high_credit_limit was missing and median-filled,,0,0.0
