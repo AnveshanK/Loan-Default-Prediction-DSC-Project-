@@ -1,0 +1,314 @@
+{
+  "term_by_issue_year": {
+    "2012": {
+      "36": 43470,
+      "60": 9897
+    },
+    "2013": {
+      "36": 100422,
+      "60": 34382
+    },
+    "2014": {
+      "36": 162570
+    },
+    "2015": {
+      "36": 282787
+    }
+  },
+  "model": {
+    "base_rate_test": 0.14848664220038674,
+    "auc_least_squares": 0.6951968255540995,
+    "auc_sub_grade_only": 0.6681722568298034,
+    "default_rate_by_risk_decile": [
+      0.03164706810827875,
+      0.060931333859510654,
+      0.08168258227448505,
+      0.09621152328334649,
+      0.11846882399368587,
+      0.14008365559150818,
+      0.17324388318863457,
+      0.19809012706179466,
+      0.25367008681925807,
+      0.33083418830400124
+    ],
+    "corr_pairs_above_0.9": [
+      [
+        "loan_amnt",
+        "installment",
+        0.981
+      ],
+      [
+        "int_rate",
+        "grade_num",
+        0.949
+      ],
+      [
+        "int_rate",
+        "sub_grade_num",
+        0.977
+      ],
+      [
+        "open_acc",
+        "num_sats",
+        0.99
+      ],
+      [
+        "tot_cur_bal",
+        "tot_hi_cred_lim",
+        0.985
+      ],
+      [
+        "mo_sin_old_rev_tl_op",
+        "credit_history_months",
+        0.907
+      ],
+      [
+        "num_actv_rev_tl",
+        "num_rev_tl_bal_gt_0",
+        0.985
+      ],
+      [
+        "grade_num",
+        "sub_grade_num",
+        0.972
+      ],
+      [
+        "tot_coll_amt_missing",
+        "pct_tl_nvr_dlq_missing",
+        0.997
+      ],
+      [
+        "bc_open_to_buy_missing",
+        "bc_util_missing",
+        0.985
+      ],
+      [
+        "bc_open_to_buy_missing",
+        "mths_since_recent_bc_missing",
+        0.975
+      ],
+      [
+        "bc_open_to_buy_missing",
+        "percent_bc_gt_75_missing",
+        0.987
+      ],
+      [
+        "bc_util_missing",
+        "mths_since_recent_bc_missing",
+        0.96
+      ],
+      [
+        "bc_util_missing",
+        "percent_bc_gt_75_missing",
+        0.972
+      ],
+      [
+        "mths_since_recent_bc_missing",
+        "percent_bc_gt_75_missing",
+        0.968
+      ]
+    ],
+    "condition_number_of_A": 57.92521936526688
+  },
+  "sampling": {
+    "n_P": 456141,
+    "columns": 144,
+    "uniform": {
+      "mass_on_defaulters": 0.14848917330386877
+    },
+    "leverage": {
+      "max_over_uniform": 896.1801855366032,
+      "min_over_uniform": 0.14930766983750182,
+      "share_of_rows_above_2x_uniform": 0.07074786085881339,
+      "mass_in_top_1pct_rows": 0.10994198312211687,
+      "mass_on_defaulters": 0.15627381908557814,
+      "expected_defaulters_in_m_5000": 781.3690954278907
+    },
+    "row_norm": {
+      "max_over_uniform": 307.42794992946773,
+      "min_over_uniform": 0.12083507600456182,
+      "share_of_rows_above_2x_uniform": 0.07895804148278712,
+      "mass_in_top_1pct_rows": 0.08864337132665344,
+      "mass_on_defaulters": 0.15079632597913212,
+      "expected_defaulters_in_m_5000": 753.9816298956606
+    },
+    "coreset": {
+      "max_over_uniform": 54.45975896139531,
+      "min_over_uniform": 0.40579301452495126,
+      "share_of_rows_above_2x_uniform": 0.1452862163234614,
+      "mass_in_top_1pct_rows": 0.045582327305251254,
+      "mass_on_defaulters": 0.4454965817165937,
+      "expected_defaulters_in_m_5000": 2227.4829085829683
+    },
+    "defaulters_share_of_opt": 0.8071943620170914,
+    "mean_sq_residual": {
+      "defaulters": 0.6438025281461079,
+      "repayers": 0.02681630289211054
+    },
+    "coreset_median_s_over_S": {
+      "defaulters": 6.465414048437192e-06,
+      "repayers": 1.2739218484752986e-06
+    },
+    "row_norm_top1pct_largest_feature": {
+      "addr_state_NE": 564,
+      "delinq_amnt": 465,
+      "num_tl_30dpd": 386,
+      "purpose_wedding": 382,
+      "purpose_renewable_energy": 302,
+      "num_tl_120dpd_2m": 293,
+      "addr_state_ME": 247,
+      "addr_state_ND": 226
+    },
+    "corr_leverage_vs_coreset": 0.1736971433015746
+  },
+  "small_m_rank": {
+    "500": {
+      "leverage": {
+        "median_rank": 144.0,
+        "median_constant_columns": 0.0
+      },
+      "row_norm": {
+        "median_rank": 140.0,
+        "median_constant_columns": 0.0
+      },
+      "coreset": {
+        "median_rank": 136.0,
+        "median_constant_columns": 5.0
+      },
+      "uniform": {
+        "median_rank": 131.0,
+        "median_constant_columns": 10.0
+      }
+    },
+    "1000": {
+      "leverage": {
+        "median_rank": 144.0,
+        "median_constant_columns": 0.0
+      },
+      "row_norm": {
+        "median_rank": 143.0,
+        "median_constant_columns": 0.0
+      },
+      "coreset": {
+        "median_rank": 139.0,
+        "median_constant_columns": 3.0
+      },
+      "uniform": {
+        "median_rank": 135.0,
+        "median_constant_columns": 6.0
+      }
+    },
+    "2000": {
+      "leverage": {
+        "median_rank": 144.0,
+        "median_constant_columns": 0.0
+      },
+      "row_norm": {
+        "median_rank": 143.0,
+        "median_constant_columns": 0.0
+      },
+      "coreset": {
+        "median_rank": 142.0,
+        "median_constant_columns": 1.0
+      },
+      "uniform": {
+        "median_rank": 140.0,
+        "median_constant_columns": 2.0
+      }
+    }
+  },
+  "pythagoras_check": {
+    "gap": 0.03456468501415122,
+    "norm_form": 0.034564685014151365
+  },
+  "test_gap_floor": {
+    "full_model_test_gap": 0.0023864460920450803,
+    "one_standard_error": 0.0054048452817463625
+  },
+  "coreset_vs_uniform": {
+    "500": {
+      "reps_coreset_lower_train_gap": 0,
+      "reps_coreset_higher_f1": 4,
+      "median_f1_diff": 0.0041237616361044505,
+      "gap_ratio_uniform_over_coreset": 0.7814615763083413
+    },
+    "1000": {
+      "reps_coreset_lower_train_gap": 4,
+      "reps_coreset_higher_f1": 5,
+      "median_f1_diff": 0.021796176151648194,
+      "gap_ratio_uniform_over_coreset": 0.9260588892434174
+    },
+    "2000": {
+      "reps_coreset_lower_train_gap": 5,
+      "reps_coreset_higher_f1": 5,
+      "median_f1_diff": 0.009226399166504473,
+      "gap_ratio_uniform_over_coreset": 1.4682764030031388
+    },
+    "5000": {
+      "reps_coreset_lower_train_gap": 5,
+      "reps_coreset_higher_f1": 5,
+      "median_f1_diff": 0.007385827512482124,
+      "gap_ratio_uniform_over_coreset": 1.53588329703898
+    },
+    "10000": {
+      "reps_coreset_lower_train_gap": 5,
+      "reps_coreset_higher_f1": 4,
+      "median_f1_diff": 0.003948051771649919,
+      "gap_ratio_uniform_over_coreset": 1.6168177932928023
+    },
+    "20000": {
+      "reps_coreset_lower_train_gap": 5,
+      "reps_coreset_higher_f1": 5,
+      "median_f1_diff": 0.00419782026628196,
+      "gap_ratio_uniform_over_coreset": 2.400496189285333
+    },
+    "50000": {
+      "reps_coreset_lower_train_gap": 5,
+      "reps_coreset_higher_f1": 5,
+      "median_f1_diff": 0.0018304449149620372,
+      "gap_ratio_uniform_over_coreset": 2.0478087755835435
+    }
+  },
+  "uniform_rows_needed_for_coreset_gap": {
+    "5000": 7263.428118251126,
+    "10000": 17229.8085702322,
+    "20000": 43182.091238630666
+  },
+  "timing": {
+    "flops_lstsq_or_qr_order": "n*d^2 = 456141*145^2 = 9.59e+09",
+    "flops_one_pass_order": "n*d = 6.57e+07",
+    "coreset_build_passes": "5 rough fits on 2,000 rows + 5 residual passes over P",
+    "build_seconds_by_rep": [
+      {
+        "leverage": 10.588719298990327,
+        "row_norm": 0.042330652999226004,
+        "coreset": 0.3816511699988041,
+        "uniform": 0.0
+      },
+      {
+        "leverage": 11.366028186996118,
+        "row_norm": 0.040557571992394514,
+        "coreset": 0.2879062620049808,
+        "uniform": 0.0
+      },
+      {
+        "leverage": 11.197426632992574,
+        "row_norm": 0.04106098000193015,
+        "coreset": 0.2827305980026722,
+        "uniform": 0.0
+      },
+      {
+        "leverage": 12.044640480002272,
+        "row_norm": 0.041087400997639634,
+        "coreset": 0.31277561499155127,
+        "uniform": 0.0
+      },
+      {
+        "leverage": 11.099808454993763,
+        "row_norm": 0.04125683799793478,
+        "coreset": 0.26992913499998394,
+        "uniform": 0.0
+      }
+    ]
+  }
+}

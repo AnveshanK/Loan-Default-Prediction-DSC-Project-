@@ -1,0 +1,4 @@
+m,coreset_seconds,coreset_speedup,leverage_seconds,leverage_speedup,row_norm_seconds,row_norm_speedup,uniform_seconds,uniform_speedup
+5000,0.456,10.73,11.306,0.43,0.141,34.83,0.065,74.85
+20000,0.667,7.34,11.55,0.42,0.399,12.27,0.45,10.87
+50000,1.009,4.85,12.404,0.39,0.899,5.44,0.803,6.09
